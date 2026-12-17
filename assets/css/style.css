@@ -111,7 +111,12 @@ body::after {
 .loader {
   position: fixed; inset: 0; z-index: var(--z-loader); background: var(--bg);
   display: grid; place-items: center;
+  /* Safety net: if a script fails, the loader still fades away after 4s */
+  animation: loaderFailsafe .6s ease 4s forwards;
 }
+@keyframes loaderFailsafe { to { opacity: 0; visibility: hidden; } }
+body.is-loading { animation: unlockScroll 0s linear 4.6s forwards; }
+@keyframes unlockScroll { to { overflow: auto; } }
 .loader__inner { display: grid; gap: 18px; justify-items: center; }
 .loader__name { font-family: var(--font-display); font-size: clamp(32px, 5vw, 56px); font-style: italic; }
 .loader__bar { width: 220px; height: 1px; background: var(--border-strong); overflow: hidden; }
